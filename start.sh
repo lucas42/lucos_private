@@ -15,6 +15,10 @@ IFS=';' read -ra KEYS <<< "$CLIENT_KEYS"
 for systemkey in "${KEYS[@]}"; do
     IFS='=' read -r systemenv key <<< "$systemkey"
     IFS=':' read -r system env <<< "$systemenv"
+    if [ -z "$system" ] || [ -z "$env" ] || [ -z "$key" ]; then
+        echo "Skipping a malformed CLIENT_KEYS entry"
+        continue
+    fi
     htpasswd -nbB "$system-$env" "$key" >> "$HTPASSWD_FILE"
 done
 

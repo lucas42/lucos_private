@@ -3,6 +3,7 @@ ARG VERSION
 ENV VERSION=$VERSION
 
 RUN apk add bash
+RUN sed -i 's/^#\(LoadModule rewrite_module \)/\1/' /usr/local/apache2/conf/httpd.conf
 RUN echo "Include conf/vhost.conf" >> /usr/local/apache2/conf/httpd.conf
 COPY vhost.conf /usr/local/apache2/conf/
 RUN rm /usr/local/apache2/htdocs/*
